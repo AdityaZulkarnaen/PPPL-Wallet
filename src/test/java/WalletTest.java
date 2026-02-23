@@ -1,23 +1,52 @@
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Order;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.MethodOrderer;
 import java.util.List;
 import java.util.Map;
 
 @DisplayName("Wallet Class Unit Tests")
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class WalletTest {
 
     private Wallet wallet;
     private Wallet walletWithOwner;
 
+    // ===================== TEST LIFE CYCLE =====================
+
+    @BeforeAll
+    static void initAll() {
+        System.out.println("=== [BeforeAll] Memulai semua unit test Wallet ===");
+    }
+
     @BeforeEach
     void setUp() {
         wallet = new Wallet();
         walletWithOwner = new Wallet("John Doe");
+        System.out.println("[BeforeEach] Membuat instance Wallet baru untuk setiap test");
     }
 
+    @AfterEach
+    void tearDown() {
+        wallet.kosongkanDompet();
+        System.out.println("[AfterEach] Mengosongkan dompet setelah setiap test");
+    }
+
+    @AfterAll
+    static void tearDownAll() {
+        System.out.println("=== [AfterAll] Semua unit test Wallet selesai dijalankan ===");
+    }
+
+    // ===================== TEST METHODS (menggunakan @Order) =====================
+
     @Test
+    @Order(1)
     @DisplayName("Test Constructor dan Set Owner")
     void testConstructorDanSetOwner() {
         // Test default constructor
@@ -32,6 +61,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(2)
     @DisplayName("Test Fungsionalitas Kartu - Menambah dan Mengambil")
     void testFungsionalitasKartu() {
         // Test menambah kartu
@@ -59,6 +89,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(3)
     @DisplayName("Test Validasi Input Kartu")
     void testValidasiInputKartu() {
         int initialCount = wallet.getJumlahKartu();
@@ -77,6 +108,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(4)
     @DisplayName("Test Fungsionalitas Uang Kertas")
     void testFungsionalitasUangKertas() {
         // Test menambah uang kertas
@@ -105,6 +137,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(5)
     @DisplayName("Test Fungsionalitas Uang Koin")
     void testFungsionalitasUangKoin() {
         // Test menambah uang koin
@@ -132,6 +165,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(6)
     @DisplayName("Test Validasi Input Uang")
     void testValidasiInputUang() {
         Map<Integer, Integer> initialKertas = wallet.getUangKertas();
@@ -161,6 +195,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(7)
     @DisplayName("Test Menghitung Total Uang")
     void testMenghitungTotalUang() {
         // Test dompet kosong
@@ -186,6 +221,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(8)
     @DisplayName("Test Get Detail Uang")
     void testGetDetailUang() {
         // Test dompet kosong
@@ -204,6 +240,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(9)
     @DisplayName("Test Kosongkan Dompet")
     void testKosongkanDompet() {
         // Tambah beberapa item
@@ -227,6 +264,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(10)
     @DisplayName("Test Encapsulation - List Kartu")
     void testEncapsulationListKartu() {
         wallet.tambahKartu("KTP");
@@ -248,6 +286,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(11)
     @DisplayName("Test Encapsulation - Map Uang")
     void testEncapsulationMapUang() {
         wallet.tambahUangKertas(100000, 2);
@@ -271,6 +310,7 @@ public class WalletTest {
     }
 
     @Test
+    @Order(12)
     @DisplayName("Test Multiple Operations Integration")
     void testMultipleOperationsIntegration() {
         // Set owner
